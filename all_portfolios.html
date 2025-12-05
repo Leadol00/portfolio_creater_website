@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все портфолио</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+<body>
+   <form method ="GET" style="max-width: 80%; margin-top: 20px;">
+       <form method="GET" style="max_width: 80%;">
+           <select class="form-select"
+                   name="skill"
+                   onchange="this.form.submit()">
+               <option value="">_ Все навыки _</option>
+               {% for tech in tool_icon %}
+                  <option value="{{ tech }}"
+                  {% if tech.lower() == curent_skill %}selected{% endif %}>
+                  {{ tech }}</option>
+               {% endfor %}
+           </select>
+       </form>
+   </form>
+    <div class="all-portfolio-container">
+        <h1 class="all-title">Все портфолио</h1>
+        <div class="grid">
+            {% for user in portfolios %}
+            <div class="card">
+                <img src="{{ url_for('static', filename=user[6] if user[6] else 'uploads/placeholder.png') }}" alt="{{ user[2] }}">
+                <a href="{{ url_for('view_portfolio', uuid=user[1]) }}" target="_blank">{{ user[2] }}</a>
+                <p class="bio-preview">{{ user[3] }}</p>
+            </div>
+            <div class="tool-list">
+                {% for tech, icon in tool_icons.items() %}
+                  {% if tech in skills %}
+                     <span class="badge">{{ icons }} {{ tech }}</span>
+                  {% endif %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="{{ url_for('form') }}" class="button-secondary">Создать новое портфолио</a>
+    </div>
+</body>
+</html>

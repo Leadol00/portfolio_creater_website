@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание портфолио</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Inter, sans-serif;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .portfolio-form input,
+        .portfolio-form textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .submit-btn {
+            padding: 12px 20px;
+            background: #c6f36b;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .view-all {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 22px;
+            border: 2px solid #c6f36b;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin: 20px;
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('hello') }}" class="back-button">⬅ Назад</a>
+    <h1 class="form-title">Создай своё портфолио</h1>
+    <div class="form-wrapper">
+        <form action="/generate" method="POST" enctype="multipart/form-data" class="portfolio-form">
+
+            <label>Имя:</label>
+            <input type="text" name="name" placeholder="Ваше имя" required>
+
+            <label>О себе:</label>
+            <textarea name="about" rows="4" placeholder="Кратко расскажите о себе" required></textarea>
+
+            <label>Навыки (через запятую):</label>
+            <input type="text" name="skills" placeholder="например: Python, Flask, HTML" required>
+
+            <label>GitHub username:</label>
+            <input type="text" name="github" placeholder="например: myusername" required>
+
+            <label>Telegram:</label>
+            <input type="text" name="telegram" placeholder="@username" required>
+
+            <label>Загрузить аватар:</label>
+            <input type="file" name="avatar" accept="image/*">
+
+            <button type="submit" class="submit-btn">Создать</button>
+
+        </form>
+    </div>
+
+    <div style="text-align:center;">
+        <a href="{{ url_for('hello') }}" class="view-all">Посмотреть все портфолио</a>
+    </div>
+
+</body>
+</html>
