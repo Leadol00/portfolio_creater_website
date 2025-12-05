@@ -1,2 +1,15 @@
-# portfolio_creater_website
-Create portfolio
+# PortfolioCreater
+
+## Описание
+Это сайт для создание портфолио
+
+## Технологии 
+- Python
+- Flast
+- SQLite3
+
+# Установка и запуск
+1. Копируйте репозиторий
+2. Загрузить в Python
+3. Установите зависимости
+4. Запустите сервер
